@@ -1,13 +1,18 @@
-import Link from "next/link";
 
-export default function HomePage() {
+import Link from "next/link";
+import { loadPostsShift } from "@/lib/post-store";
+
+export default async function HomePage() {
+  const posts = await loadPostsShift();
+
   return (
     <main>
       <header>
         <h1>PTIT Found</h1>
-        <p>Nền tảng tìm kiếm và trả lại đồ thất lạc tại PTIT.</p>
+        <p>Tìm đồ thất lạc trong trường PTIT</p>
+
         <nav>
-          <Link href="/posts">Xem bài đăng</Link>
+          <Link href="/posts">Xem tất cả tin</Link>
           {" | "}
           <Link href="/login">Đăng nhập</Link>
         </nav>
@@ -16,9 +21,15 @@ export default function HomePage() {
       <section>
         <h2>Bạn làm mất đồ hay nhặt được đồ?</h2>
         <p>
-          Đăng tin để kết nối với người đang tìm kiếm hoặc chủ nhân của món đồ.
+          Đăng tin để kết nối với cộng đồng sinh viên PTIT,
+          giúp đồ thất lạc sớm trở về với chủ nhân.
         </p>
-        <Link href="/posts">Tìm đồ thất lạc</Link>
+
+        <p>
+          Hiện có <strong>{posts.length}</strong> tin đang được hiển thị.
+        </p>
+
+        <Link href="/posts">Khám phá tin đăng</Link>
       </section>
     </main>
   );

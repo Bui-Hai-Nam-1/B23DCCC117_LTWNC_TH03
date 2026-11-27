@@ -1,6 +1,7 @@
+
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
-
+import { USERS } from "@/data/users";
 export const { handlers, signIn, signOut, auth } = NextAuth({
   session: {
     strategy: "jwt",
@@ -12,64 +13,40 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     Credentials({
       name: "Credentials",
       credentials: {
-        email: {
-          label: "Email",
-          type: "email",
-        },
-        password: {
-          label: "Password",
-          type: "password",
-        },
+        email: { label: "Email", type: "email" },
+        password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
-        const email = credentials.email;
-        const password = credentials.password;
+        const email = String(credentials.email ?? "");
+        const password = String(credentials.password ?? "");
 
-        if (
-          email === "admin@ptit.edu.vn" &&
-          password === "admin123"
-        ) {
-          return {
-            id: "admin-1",
-            name: "Administrator",
-            email: "admin@ptit.edu.vn",
-            role: "ADMIN",
-          };
-        }
+        const user = USERS.find(
+          (item) =>
+            item.email === email && item.password === password,
+        );
 
-        if (
-          email === "user@ptit.edu.vn" &&
-          password === "user123"
-        ) {
-          return {
-            id: "user-1",
-            name: "PTIT User",
-            email: "user@ptit.edu.vn",
-            role: "USER",
-          };
-        }
+        if (!user) return null;
 
-        return null;
+        return {
+          id: user.email,
+          name: user.role === "admin" ? "Administrator" : "PTIT Student",
+          email: user.email,
+          role: user.role,
+        };
       },
     }),
   ],
   callbacks: {
     async jwt({ token, user }) {
-      if (user) {
-        token.role = user.role;
-      }
+      if (user) token.role = user.role;
       return token;
     },
     async session({ session, token }) {
-    if (session.user) {
+      if (session.user) {
         session.user.id = token.sub ?? "";
-
-        if (token.role === "ADMIN" || token.role === "USER") {
-            session.user.role = token.role;
-        } else {
-            session.user.role = "USER";
-        }
-        }
+        session.user.role =
+          token.role === "admin" ? "admin" : "member";
+      }
       return session;
     },
   },

@@ -1,3 +1,4 @@
+
 import { auth } from "@/auth";
 import { NextResponse } from "next/server";
 
@@ -12,7 +13,7 @@ export const proxy = auth((request) => {
       );
     }
 
-    if (user.role !== "ADMIN") {
+    if (user.role !== "admin") {
       return NextResponse.redirect(
         new URL("/", request.url),
       );

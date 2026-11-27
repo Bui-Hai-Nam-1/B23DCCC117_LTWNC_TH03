@@ -7,8 +7,11 @@ import Providers from "@/components/Providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PTIT Found - Tim do that lac",
-  description: "Nen tang tim kiem va tra lai do that lac tai PTIT.",
+  title: {
+    default: "PTIT Found",
+    template: "%s | PTIT Found",
+  },
+  description: "Tìm đồ thất lạc trong trường PTIT",
 };
 
 export default function RootLayout({

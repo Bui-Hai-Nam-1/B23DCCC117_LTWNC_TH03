@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PTIT Found – Tìm đồ thất lạc
 
-## Getting Started
+Ứng dụng web hỗ trợ đăng tin tìm kiếm và trả lại đồ thất lạc tại PTIT.
 
-First, run the development server:
+## 1. Công nghệ sử dụng
+
+- Next.js 16 – App Router
+- React 19 và TypeScript
+- Auth.js – xác thực người dùng
+- Vitest – kiểm thử
+- CSS – giao diện
+
+## 2. Cài đặt và chạy dự án
+
+Cài đặt các thư viện:
+
+```bash
+npm install
+```
+
+Tạo file `.env.local` từ `.env.example` và cấu hình biến môi trường:
+
+```env
+AUTH_SECRET=your-secret
+```
+
+Chạy ứng dụng ở chế độ phát triển:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Mở trình duyệt tại http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 3. Các chức năng chính
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Trang chủ giới thiệu PTIT Found.
+- Xem danh sách tin thất lạc và tìm thấy.
+- Tìm kiếm bài đăng.
+- Xem chi tiết bài đăng.
+- Đăng nhập và phân quyền người dùng.
+- Quản lý bài đăng cá nhân.
+- Trang quản trị dành cho ADMIN.
+- Tạo, cập nhật và xóa bài đăng.
 
-## Learn More
+## 4. Các đường dẫn chính
 
-To learn more about Next.js, take a look at the following resources:
+| Đường dẫn | Chức năng |
+|---|---|
+| `/` | Trang chủ |
+| `/posts` | Danh sách bài đăng |
+| `/posts/[id]` | Chi tiết bài đăng |
+| `/login` | Đăng nhập |
+| `/my-posts` | Bài đăng của tôi |
+| `/admin` | Trang quản trị |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 5. Tài khoản demo
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**USER**
 
-## Deploy on Vercel
+- Email: `user@ptit.edu.vn`
+- Mật khẩu: `user123`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**ADMIN**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Email: `admin@ptit.edu.vn`
+- Mật khẩu: `admin123`
+
+## 6. Kiểm thử và build
+
+Chạy kiểm thử:
+
+```bash
+npm test
+```
+
+Tạo báo cáo coverage:
+
+```bash
+npm run coverage
+```
+
+Build dự án:
+
+```bash
+npm run build
+```
+
+## 7. Lưu ý
+
+Dữ liệu bài đăng hiện được lưu trong bộ nhớ phía server. Dữ liệu có thể được khởi tạo lại khi server khởi động lại.
+
+Không đưa file `.env.local` hoặc thông tin bí mật lên GitHub. Chỉ sử dụng `.env.example` để mô tả các biến môi trường cần thiết.
